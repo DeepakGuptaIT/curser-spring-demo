@@ -1,0 +1,13 @@
+---
+description: Keep README up to date when adding features
+alwaysApply: true
+---
+
+# README updates are required
+
+When adding or changing a feature, update `README.md` in the same change set.
+
+- Document new endpoints (paths, request/response, example `curl`).
+- Document new dependencies/config (DB, ports, env vars, profiles).
+- Include how to run and how to test the new feature.
+
