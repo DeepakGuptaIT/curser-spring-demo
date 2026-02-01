@@ -20,18 +20,25 @@ Base path: `/api/employees`
 - Grace Hopper (`grace@example.com`)
 - Linus Torvalds (`linus@example.com`)
 
+## Authentication (JWT)
+
+All Employee endpoints require a JWT. Get a token: `POST /api/auth/login` with `{"username":"user","password":"password"}`. Send it as `Authorization: Bearer <token>` on each request.
+
 ## Testing with Swagger UI
 
-Open `http://localhost:8080/swagger-ui.html` to try all Employee CRUD (and other) endpoints from the browser.
+Open `http://localhost:8080/swagger-ui.html`. Use **Authorize** with value `Bearer <your-token>` (get the token from `/api/auth/login` first) to call Employee CRUD.
 
 ## Example requests (PowerShell)
 
 ```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/employees `
-  -ContentType "application/json" `
-  -Body '{"firstName":"Ada","lastName":"Lovelace","email":"ada@example.com"}'
+# 1. Get token
+$login = Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/auth/login -ContentType "application/json" -Body '{"username":"user","password":"password"}'
+$token = $login.token
 
-Invoke-RestMethod -Method Get -Uri http://localhost:8080/api/employees
+# 2. Call API with Bearer token
+$headers = @{ Authorization = "Bearer $token" }
+Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/employees -Headers $headers -ContentType "application/json" -Body '{"firstName":"Ada","lastName":"Lovelace","email":"ada@example.com"}'
+Invoke-RestMethod -Method Get -Uri http://localhost:8080/api/employees -Headers $headers
 ```
 
 ## H2 Console

@@ -18,6 +18,12 @@ Then open:
 - **Swagger UI**: `http://localhost:8080/swagger-ui.html`
 - **Actuator**: `http://localhost:8080/actuator/health`, `http://localhost:8080/actuator/info`
 
+## Security and JWT
+
+- **Login**: `POST /api/auth/login` with JSON `{"username":"user","password":"password"}` returns a JWT.
+- **Protected endpoints** (e.g. `/api/employees`) require header: `Authorization: Bearer <token>`.
+- Public: `/`, `/hello`, Swagger UI, actuator, `/api/auth/login`. Override `jwt.secret` in production (e.g. `JWT_SECRET` env).
+
 ## Embedded database (H2)
 
 - **JDBC URL**: `jdbc:h2:mem:demo`
